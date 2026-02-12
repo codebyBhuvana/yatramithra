@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>YatraMithra – SafarSaathi Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #dbeafe 0, #f3f4f6 55%, #e5e7eb 100%);
+      color: #111827;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Center hero popup */
+    .hero-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+      padding: 0 0.5rem;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(14px);
+      border-radius: 1.2rem;
+      box-shadow:
+        0 20px 25px -5px rgba(15, 23, 42, 0.28),
+        0 0 0 1px rgba(148, 163, 184, 0.25);
+      padding: 1.4rem 1.6rem 1.6rem;
+      width: 100%;
+      max-width: 640px;
+      animation: floatIn 0.7s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(37,99,235,0.12), transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-logo-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      margin: 0 auto 0.4rem;
+      background: conic-gradient(from 180deg, #2563eb, #ec4899, #22c55e, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.45);
+    }
+
+    .hero-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #111827;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-top: 0.2rem;
+    }
+
+    .hero-chip-row {
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      font-size: 0.7rem;
+    }
+
+    .hero-chip {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(248,250,252,0.9);
+      color: #1f2937;
+    }
+
+    /* Search inside hero (fully inside box) */
+    .search-card {
+      position: relative;
+      margin-top: 1.1rem;
+      background: #f9fafb;
+      padding: 1rem;
+      border-radius: 0.9rem;
+      border: 1px solid #e5e7eb;
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr auto;
+      gap: 0.7rem;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b7280;
+    }
+
+    input, select {
+      border-radius: 0.5rem;
+      border: 1px solid #e5e7eb;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: white;
+    }
+
+    input:focus, select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    button.primary {
+      background: linear-gradient(to right, #2563eb, #4f46e5);
+      color: white;
+      border-radius: 0.7rem;
+      border: none;
+      padding: 0.55rem 0.9rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    button.primary:hover {
+      opacity: 0.96;
+      box-shadow: 0 8px 14px rgba(37,99,235,0.3);
+      transform: translateY(-1px);
+      
+    }
+
+    button.primary:active {
+      transform: translateY(0);
+      box-shadow: none;
+      
+    }
+
+    .search-icon {
+      font-size: 1rem;
+    }
+
+    .hero-hint {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    /* Summary card */
+    .summary-card {
+      margin-top: 1.2rem;
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 0.9rem;
+      padding: 1rem 1.2rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .summary-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .route-line {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .summary-sub {
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+
+    .summary-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+    }
+
+    .summary-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9ca3af;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      gap: 0.25rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .badge-solo    { background: rgba(16,185,129,0.12); color: #10b981; }
+    .badge-solo .badge-dot { background: #10b981; }
+
+    .badge-couple  { background: rgba(249,115,22,0.12); color: #f97316; }
+    .badge-couple .badge-dot { background: #f97316; }
+
+    .badge-family  { background: rgba(59,130,246,0.15); color: #3b82f6; }
+    .badge-family .badge-dot { background: #3b82f6; }
+
+    .badge-caution { background: rgba(239,68,68,0.12); color: #ef4444; }
+    .badge-caution .badge-dot { background: #ef4444; }
+
+    .temp-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .clothing-text {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    /* Sections */
+    .sections-wrapper {
+      margin-top: 1.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-card {
+      background: #ffffff;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      box-shadow: 0 8px 12px -6px rgba(0,0,0,0.15);
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .section-title span.icon {
+      font-size: 1rem;
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .item-card {
+      border-radius: 0.7rem;
+      border: 1px solid #e5e7eb;
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      background: #f9fafb;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15,23,42,0.22);
+      border-color: #bfdbfe;
+    }
+
+    .item-image {
+      width: 100%;
+      height: 120px;
+      border-radius: 0.6rem;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .item-sub {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .rating {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #f59e0b;
+    }
+
+    .tags {
+      margin-top: 0.2rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: #e5e7eb;
+      font-size: 0.7rem;
+      color: #374151;
+      margin-right: 0.2rem;
+      margin-top: 0.15rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .chip {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid #e5e7eb;
+      cursor: pointer;
+      background: #f9fafb;
+      color: #374151;
+      transition: background 0.1s, color 0.1s;
+    }
+
+    .chip.active {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    ul {
+      padding-left: 1rem;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    li {
+      margin-bottom: 0.15rem;
+    }
+
+    .emergency-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .emergency-item {
+      background: #fee2e2;
+      border-radius: 0.7rem;
+      padding: 0.5rem 0.7rem;
+      color: #991b1b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sim-list {
+      font-size: 0.85rem;
+      color: #374151;
+      margin-top: 0.4rem;
+    }
+
+    .no-data {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Map iframe */
+    #mapFrame {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      border-radius: 0.7rem;
+    }
+
+    .loading-text {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.25rem;
+    }
+
+    /* Emergency button */
+    .emergency-button {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 0.8rem;
+      border: none;
+      background: linear-gradient(to right, #b91c1c, #ef4444);
+      color: #f9fafb;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 15px -3px rgba(185,28,28,0.4);
+    }
+
+    .emergency-button span.icon {
+      font-size: 1.2rem;
+    }
+
+    /* Emergency overlay */
+    .emergency-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .emergency-panel {
+      background: #fef2f2;
+      border-radius: 0.9rem;
+      padding: 1rem 1.1rem;
+      max-width: 360px;
+      width: 90%;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25);
+      color: #7f1d1d;
+    }
+
+    .emergency-panel h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .emergency-panel p {
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .emergency-actions {
+      display: grid;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .emergency-actions a {
+      text-decoration: none;
+    }
+
+    .emergency-action-btn {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.6rem;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .action-police {
+      background: #b91c1c;
+      color: #fee2e2;
+    }
+
+    .action-friend, .action-family {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .action-sms {
+      background: #f97316;
+      color: #fff7ed;
+    }
+
+    .emergency-close {
+      text-align: right;
+      margin-top: 0.2rem;
+    }
+
+    .emergency-close button {
+      background: transparent;
+      border: none;
+      color: #991b1b;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-wrapper {
+        min-height: auto;
+        padding-top: 0.5rem;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .search-card {
+        grid-template-columns: 1fr;
+      }
+      .summary-card {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+
+  <div class="hero-wrapper">
+    <div class="hero-card">
+      <div class="hero-header">
+        <div class="hero-logo-circle">YM</div>
+        <div class="hero-title">YatraMithra</div>
+        <div class="hero-subtitle">Your calm, smart travel safety companion for Indian journeys</div>
+        <div class="hero-chip-row">
+          <span class="hero-chip">Solo Safe</span>
+          <span class="hero-chip">Couple Friendly</span>
+          <span class="hero-chip">Family Ready</span>
+        </div>
+      </div>
+
+      <!-- Search / Input under YatraMithra name -->
+      <div class="search-card">
+        <div class="field">
+          <label for="fromInput">From Destination</label>
+          <input id="fromInput" type="text" placeholder="e.g. Guntur" value="Guntur" />
+        </div>
+        <div class="field">
+          <label for="toInput">To Destination</label>
+          <input id="toInput" type="text" placeholder="e.g. Goa / Kashi / Maharashtra / any city" />
+        </div>
+        <div class="field">
+          <label for="profileSelect">Travel Profile</label>
+          <select id="profileSelect">
+            <option value="solo">Solo</option>
+            <option value="couple">Couple</option>
+            <option value="family">Family</option>
+          </select>
+        </div><br>
+        <button class="primary" id="searchBtn">
+          <span class="search-icon">🔍</span>
+          Plan My Yatra
+        </button>
+      </div>
+
+      <div class="hero-hint">
+        Example: <strong>Guntur → Goa</strong>, <strong>Guntur → Kashi</strong>, or try any city name you like.
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div id="summaryCard" class="summary-card hidden">
+    <div class="summary-main">
+      <div class="route-line" id="routeLineText"></div>
+      <div class="summary-sub" id="routeSubText"></div>
+    </div>
+    <div class="summary-group">
+      <div class="summary-label">Safety</div>
+      <div id="safetyBadge"></div>
+      <div id="safetySummary" class="summary-sub"></div>
+    </div>
+    <div class="summary-group">
+      <div class="summary-label">Weather & Clothing</div>
+      <div class="temp-text" id="tempText"></div>
+      <div class="clothing-text" id="clothingAdvice"></div>
+    </div>
+  </div>
+
+  <div class="sections-wrapper hidden" id="sectionsWrapper">
+    <!-- Map + Safety -->
+    <div class="grid-2">
+      <div class="section-card">
+        <div class="section-title">
+          <span class="icon">🗺️</span> Route Overview
+        </div>
+        <iframe
+          id="mapFrame"
+          src=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div id="mapInfo" class="loading-text">
+          Enter a route and click Plan My Yatra to view directions.
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span class="icon">🛡️</span> Safety Insights
+        </div>
+        <div id="safetyDetails">
+          <p class="no-data">Enter a route to see safety information.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tourist + Dining -->
+    <div class="cols-2">
+      <div class="section-card">
+        <div class="section-title">
+          <span class="icon">📍</span> Popular Tourist Places
+        </div>
+        <div id="touristList" class="card-list">
+          <p class="no-data">No data yet. Try "Guntur → Goa" as a demo.</p>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span class="icon">🍽️</span> Dining Recommendations
+        </div>
+        <div class="chip-row">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="solo">Solo Friendly</button>
+          <button class="chip" data-filter="family">Family Friendly</button>
+          <button class="chip" data-filter="budget">Budget Friendly</button>
+        </div>
+        <div id="diningList" class="card-list">
+          <p class="no-data">No data yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stays + Insta Spots -->
+    <div class="cols-2">
+      <div class="section-card">
+        <div class="section-title">
+          <span class="icon">🏨</span> Safe Stay Options
+        </div>
+        <div id="stayList" class="card-list">
+          <p class="no-data">No data yet.</p>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span class="icon">📸</span> Instagrammable Spots
+        </div>
+        <div id="instaList" class="card-list">
+          <p class="no-data">No data yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Essentials -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="icon">🚨</span> Essentials & Emergency
+      </div>
+      <div class="emergency-list" id="emergencyList">
+        <div class="no-data">No data yet.</div>
+      </div>
+      <div class="sim-list" id="simList"></div>
+
+      <button class="emergency-button" id="emergencyBtn">
+        <span class="icon">⚠️</span>
+        Tap for Emergency Help (Call & SMS)
+      </button>
+    </div>
+  </div>
+
+  <p class="footer-note">
+    Demo only – data is mocked inside this file. For real-time safety and routes, connect APIs (Firebase, Maps, Weather).
+  </p>
+</div>
+
+<!-- Emergency overlay -->
+<div id="emergencyOverlay" class="emergency-overlay hidden">
+  <div class="emergency-panel">
+    <h3>🚨 Emergency Actions</h3>
+    <p id="emergencyLocationText">
+      We will help you quickly contact police, a friend, and a family member.
+    </p>
+    <div class="emergency-actions">
+      <a id="emergencyCallPolice" href="tel:8317523969">
+        <button type="button" class="emergency-action-btn action-police">
+          <span>📞 Call Police (100)</span>
+          <span>→</span>
+        </button>
+      </a>
+      <a id="emergencyCallFriend" href="#">
+        <button type="button" class="emergency-action-btn action-friend">
+          <span>📞 Call Friend (6303765722)</span>
+          <span>→</span>
+        </button>
+      </a>
+      <a id="emergencyCallFamily" href="#">
+        <button type="button" class="emergency-action-btn action-family">
+          <span>📞 Call Family (7842842212)</span>
+          <span>→</span>
+        </button>
+      </a>
+      <a id="emergencySmsPolice" href="#">
+        <button type="button" class="emergency-action-btn action-sms">
+          <span>✉️ SMS Police</span>
+          <span>→</span>
+        </button>
+      </a>
+      <a id="emergencySmsFriend" href="#">
+        <button type="button" class="emergency-action-btn action-sms">
+          <span>✉️ SMS Friend</span>
+          <span>→</span>
+        </button>
+      </a>
+      <a id="emergencySmsFamily" href="#">
+        <button type="button" class="emergency-action-btn action-sms">
+          <span>✉️ SMS Family</span>
+          <span>→</span>
+        </button>
+      </a>
+    </div>
+    <p style="font-size:0.78rem;">
+      Message preview (will open in your SMS app, you still need to press Send):
+      <br/>
+      <strong id="emergencyMessagePreview"></strong>
+    </p>
+    <div class="emergency-close">
+      <button type="button" id="closeEmergencyOverlay">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // -------------------------
+  // Fixed emergency contacts (for calling/SMS)
+  // -------------------------
+  const USER_FRIEND_NUMBER = "6303765722";
+  const USER_FAMILY_NUMBER = "7842842212";
+  const USER_POLICE_NUMBER = "8317523969"; // personal police contact for emergency button
+
+  let lastEmergencyMessage = "";
+
+  // -------------------------
+  // REALISTIC MOCK DATA for specific destinations + generic fallback
+  // -------------------------
+  const mockCityData = {
+    goa: {
+      displayName: "Goa",
+      safetyScore: 78,
+      safetyLabel: "Couple Friendly",
+      safetyDescription: [
+        "Popular beach areas are generally busy and safe.",
+        "Avoid isolated stretches of beach late at night.",
+        "Keep an eye on belongings in crowded party areas."
+      ],
+      emergency: {
+        police: "100",          // DISPLAY 100
+        ambulance: "108",
+        fire: "101",
+        women: "1091",
+        cyber: "1930"
+      },
+      simProviders: [
+        "Jio – good coastal coverage in many parts of Goa.",
+        "Airtel – stable data speeds in main beach belts."
+      ],
+      weather: {
+        temp: 30,
+        feelsLike: 33,
+        condition: "Sunny"
+      },
+      touristSpots: [
+        {
+          name: "Baga Beach",
+          category: "Beach",
+          rating: 4.5,
+          tags: ["Sunset", "Water Sports"],
+          imageUrl: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Calangute Beach",
+          category: "Beach",
+          rating: 4.4,
+          tags: ["Busy", "Shopping"],
+          imageUrl: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Basilica of Bom Jesus",
+          category: "UNESCO Heritage Church",
+          rating: 4.6,
+          tags: ["Heritage", "Photo-friendly"],
+          imageUrl: "https://images.unsplash.com/photo-1621604173352-11df9f3a6ec3?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      dining: [
+        {
+          name: "Vinayak Family Restaurant",
+          rating: 4.5,
+          type: "Seafood / Goan",
+          tags: ["Family"],
+          budget: "mid",
+          imageUrl: "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Fisherman's Wharf Goa",
+          rating: 4.4,
+          type: "Seafood / Continental",
+          tags: ["Couple", "River view"],
+          budget: "high",
+          imageUrl: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Infantaria",
+          rating: 4.3,
+          type: "Bakery / Cafe",
+          tags: ["Solo", "Breakfast"],
+          budget: "mid",
+          imageUrl: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      stays: [
+        {
+          name: "Taj Exotica Resort & Spa Goa",
+          priceRange: "₹12000–₹20000 / night",
+          rating: 4.7,
+          safetyTags: ["Luxury", "Beachfront", "24x7 security"],
+          imageUrl: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Fairfield by Marriott Goa Benaulim",
+          priceRange: "₹6000–₹9000 / night",
+          rating: 4.4,
+          safetyTags: ["Near beach", "Family friendly"],
+          imageUrl: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      instaSpots: [
+        {
+          name: "Fort Aguada Lighthouse",
+          bestTime: "Sunset",
+          tags: ["Sea", "Silhouette"],
+          imageUrl: "https://images.unsplash.com/photo-1518830935965-2809d4e2ee21?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Palolem Beach Viewpoint",
+          bestTime: "Golden hour",
+          tags: ["Beach", "Palm trees"],
+          imageUrl: "https://images.unsplash.com/photo-1533104681223-6f4bb0b50779?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+
+    kashi: {
+      displayName: "Kashi (Varanasi)",
+      safetyScore: 75,
+      safetyLabel: "Family Safe",
+      safetyDescription: [
+        "Ghats and main temple areas are usually crowded and safe.",
+        "Beware of narrow lanes at very late hours.",
+        "Keep valuables close in crowded markets."
+      ],
+      emergency: {
+        police: "100",
+        ambulance: "108",
+        fire: "101",
+        women: "1091",
+        cyber: "1930"
+      },
+      simProviders: [
+        "Jio – good coverage in main city.",
+        "Airtel – stable in temple and ghat areas."
+      ],
+      weather: {
+        temp: 28,
+        feelsLike: 30,
+        condition: "Clouds"
+      },
+      touristSpots: [
+        {
+          name: "Kashi Vishwanath Temple",
+          category: "Temple",
+          rating: 4.8,
+          tags: ["Spiritual", "Heritage"],
+          imageUrl: "https://images.unsplash.com/photo-1599661046289-d8c706e1b018?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Dashashwamedh Ghat",
+          category: "Ghat / Riverfront",
+          rating: 4.7,
+          tags: ["Ganga Aarti", "Evening lights"],
+          imageUrl: "https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Assi Ghat",
+          category: "Ghat",
+          rating: 4.4,
+          tags: ["Sunrise", "Walks"],
+          imageUrl: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      dining: [
+        {
+          name: "Kashi Chat Bhandar",
+          rating: 4.6,
+          type: "Street Food / Veg",
+          tags: ["Family", "Budget"],
+          budget: "low",
+          imageUrl: "https://images.unsplash.com/photo-1604908176997-1251884b08a3?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Deena Chaat Bhandar",
+          rating: 4.5,
+          type: "Chaat & Snacks",
+          tags: ["Solo", "Budget"],
+          budget: "low",
+          imageUrl: "https://images.unsplash.com/photo-1625938145722-4c9c0c96a40c?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Brown Bread Bakery Varanasi",
+          rating: 4.3,
+          type: "Cafe / Bakery",
+          tags: ["Solo", "Rooftop"],
+          budget: "mid",
+          imageUrl: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      stays: [
+        {
+          name: "BrijRama Palace Varanasi",
+          priceRange: "₹9000–₹16000 / night",
+          rating: 4.7,
+          safetyTags: ["Riverfront", "Luxury", "24x7 security"],
+          imageUrl: "https://images.unsplash.com/photo-1549300461-11c59c0d0cf2?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Ganpati Guest House",
+          priceRange: "₹2500–₹4500 / night",
+          rating: 4.5,
+          safetyTags: ["Near ghat", "Popular with foreigners"],
+          imageUrl: "https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      instaSpots: [
+        {
+          name: "Ganga Aarti at Dashashwamedh",
+          bestTime: "Evening",
+          tags: ["Lights", "Smoke"],
+          imageUrl: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Boat Ride on Ganga Varanasi",
+          bestTime: "Sunrise",
+          tags: ["River", "Skyline"],
+          imageUrl: "https://images.unsplash.com/photo-1582719478250-cc8cfd52172a?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
+
+    maharashtra: {
+      displayName: "Maharashtra (Mumbai region)",
+      safetyScore: 80,
+      safetyLabel: "Solo Safe",
+      safetyDescription: [
+        "Main city areas are well-policed and active late.",
+        "Avoid very isolated coastal stretches at night.",
+        "Use official cabs / app taxis from busy points."
+      ],
+      emergency: {
+        police: "100",
+        ambulance: "108",
+        fire: "101",
+        women: "1091",
+        cyber: "1930"
+      },
+      simProviders: [
+        "Jio – powerful in most Mumbai suburbs.",
+        "Airtel – good in business districts and metros."
+      ],
+      weather: {
+        temp: 29,
+        feelsLike: 32,
+        condition: "Rain"
+      },
+      touristSpots: [
+        {
+          name: "Gateway of India",
+          category: "Monument / Sea",
+          rating: 4.6,
+          tags: ["Photo-friendly", "Sea view"],
+          imageUrl: "https://images.unsplash.com/photo-1589880566139-5a8ff8d85c69?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Marine Drive",
+          category: "Promenade",
+          rating: 4.7,
+          tags: ["Evening walk", "City lights"],
+          imageUrl: "https://images.unsplash.com/photo-1512343879784-a96e8ccf5a56?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Elephanta Caves",
+          category: "Heritage Caves",
+          rating: 4.4,
+          tags: ["History", "Boat ride"],
+          imageUrl: "https://images.unsplash.com/photo-1634449571017-6d7f19a4349f?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      dining: [
+        {
+          name: "Leopold Cafe",
+          rating: 4.4,
+          type: "Cafe / Multi-cuisine",
+          tags: ["Solo", "Popular"],
+          budget: "mid",
+          imageUrl: "https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Bademiya Colaba",
+          rating: 4.3,
+          type: "Kebabs / Late night",
+          tags: ["Couple", "Street food"],
+          budget: "mid",
+          imageUrl: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Cafe Mondegar",
+          rating: 4.3,
+          type: "Cafe / Bar",
+          tags: ["Friends", "Music"],
+          budget: "mid",
+          imageUrl: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      stays: [
+        {
+          name: "The Taj Mahal Palace Mumbai",
+          priceRange: "₹16000–₹25000 / night",
+          rating: 4.8,
+          safetyTags: ["Luxury", "Sea view", "Iconic"],
+          imageUrl: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Trident Nariman Point",
+          priceRange: "₹9000–₹15000 / night",
+          rating: 4.6,
+          safetyTags: ["Business hotel", "Sea view"],
+          imageUrl: "https://images.unsplash.com/photo-1535827841776-24afc1e255ac?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      instaSpots: [
+        {
+          name: "Marine Drive Queens Necklace",
+          bestTime: "Night",
+          tags: ["City lights", "Long exposure"],
+          imageUrl: "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: "Gateway of India Sunrise",
+          bestTime: "Early morning",
+          tags: ["Monument", "Silhouette"],
+          imageUrl: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    }
+  };
+
+  // Fallback generic city data (for any other To)
+  function buildGenericCityData(cityName) {
+    const niceName = cityName.charAt(0).toUpperCase() + cityName.slice(1);
+    return {
+      displayName: niceName,
+      safetyScore: 70,
+      safetyLabel: "Family Safe",
+      safetyDescription: [
+        `General tourist areas in ${niceName} are usually safe if you stay in busy, well-lit places.`,
+        "Avoid isolated streets very late at night.",
+        "Prefer app-based cabs or trusted local operators."
+      ],
+      emergency: {
+        police: "100",
+        ambulance: "108",
+        fire: "101",
+        women: "1091",
+        cyber: "1930"
+      },
+      simProviders: [
+        "Jio – widely used across many Indian cities.",
+        "Airtel – good data speeds in most urban pockets."
+      ],
+      weather: {
+        temp: 27,
+        feelsLike: 29,
+        condition: "Clouds"
+      },
+      touristSpots: [
+        {
+          name: `${niceName} City View Point`,
+          category: "Viewpoint",
+          rating: 4.3,
+          tags: ["Photo-friendly", "City skyline"],
+          imageUrl: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: `${niceName} Central Park`,
+          category: "Park",
+          rating: 4.2,
+          tags: ["Family", "Morning walk"],
+          imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfRYEqh5v2B30AtZhujKREpvCiz1zMz3kNsw&s"
+        }
+      ],
+      dining: [
+        {
+          name: `${niceName} Family Restaurant`,
+          rating: 4.2,
+          type: "Indian / Veg & Non-veg",
+          tags: ["Family"],
+          budget: "mid",
+          imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          name: `${niceName} Budget Tiffin Center`,
+          rating: 4.0,
+          type: "Quick Bites",
+          tags: ["Solo", "Budget"],
+          budget: "low",
+          imageUrl: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      stays: [
+        {
+          name: `${niceName} Central Hotel`,
+          priceRange: "₹2500–₹4000 / night",
+          rating: 4.1,
+          safetyTags: ["Near main road", "Reception 24x7"],
+          imageUrl: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      instaSpots: [
+        {
+          name: `${niceName} Street Corners`,
+          bestTime: "Evening",
+          tags: ["Street life", "Neon"],
+          imageUrl: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    };
+  }
+
+  const routeInfoByDestination = {
+    goa: { text: "Approx 830 km • 16–18 hours (by road from Guntur)." },
+    kashi: { text: "Approx 1300 km • 24–26 hours (by road from Guntur)." },
+    maharashtra: { text: "Approx 1000 km • 20–22 hours (to Mumbai region from Guntur)." }
+  };
+
+  // -------------------------
+  // DOM ELEMENTS
+  // -------------------------
+  const fromInput = document.getElementById("fromInput");
+  const toInput = document.getElementById("toInput");
+  const profileSelect = document.getElementById("profileSelect");
+  const searchBtn = document.getElementById("searchBtn");
+
+  const summaryCard = document.getElementById("summaryCard");
+  const sectionsWrapper = document.getElementById("sectionsWrapper");
+  const routeLineText = document.getElementById("routeLineText");
+  const routeSubText = document.getElementById("routeSubText");
+  const safetyBadgeContainer = document.getElementById("safetyBadge");
+  const safetySummary = document.getElementById("safetySummary");
+  const tempText = document.getElementById("tempText");
+  const clothingAdvice = document.getElementById("clothingAdvice");
+
+  const mapFrame = document.getElementById("mapFrame");
+  const mapInfo = document.getElementById("mapInfo");
+
+  const safetyDetails = document.getElementById("safetyDetails");
+  const touristList = document.getElementById("touristList");
+  const diningList = document.getElementById("diningList");
+  const stayList = document.getElementById("stayList");
+  const instaList = document.getElementById("instaList");
+  const emergencyList = document.getElementById("emergencyList");
+  const simList = document.getElementById("simList");
+
+  const emergencyBtn = document.getElementById("emergencyBtn");
+  const emergencyOverlay = document.getElementById("emergencyOverlay");
+  const emergencyLocationText = document.getElementById("emergencyLocationText");
+  const emergencyMessagePreview = document.getElementById("emergencyMessagePreview");
+  const emergencyCallFriendLink = document.getElementById("emergencyCallFriend");
+  const emergencyCallFamilyLink = document.getElementById("emergencyCallFamily");
+  const emergencyCallPoliceLink = document.getElementById("emergencyCallPolice");
+  const emergencySmsPoliceLink = document.getElementById("emergencySmsPolice");
+  const emergencySmsFriendLink = document.getElementById("emergencySmsFriend");
+  const emergencySmsFamilyLink = document.getElementById("emergencySmsFamily");
+  const closeEmergencyOverlayBtn = document.getElementById("closeEmergencyOverlay");
+
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  let currentDiningData = [];
+  let currentDiningFilter = "all";
+  let currentDestinationDisplayName = "";
+  let currentFromName = "";
+
+  // -------------------------
+  // HELPERS
+  // -------------------------
+  function getSafetyBadgeClass(label, profile) {
+    if (label === "Solo Safe") return "badge badge-solo";
+    if (label === "Couple Friendly") return "badge badge-couple";
+    if (label === "Family Safe") return "badge badge-family";
+    if (label === "Caution") return "badge badge-caution";
+    if (profile === "solo") return "badge badge-solo";
+    if (profile === "couple") return "badge badge-couple";
+    if (profile === "family") return "badge badge-family";
+    return "badge badge-family";
+  }
+
+  function getClothingAdvice(temp, condition) {
+    let advice = "";
+    if (temp >= 32) {
+      advice = "Very hot – light cotton, cap, sunscreen recommended.";
+    } else if (temp >= 20) {
+      advice = "Pleasant – T-shirt or light clothes are fine.";
+    } else {
+      advice = "Cool – carry a light jacket or sweater.";
+    }
+    if (condition.toLowerCase().includes("rain")) {
+      advice += " Chance of rain – carry umbrella or light raincoat.";
+    }
+    return advice;
+  }
+
+  function clearElement(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  function createTag(text) {
+    const span = document.createElement("span");
+    span.className = "tag";
+    span.textContent = text;
+    return span;
+  }
+
+  function openGoogleForItem(name, destination) {
+    const query = encodeURIComponent(name + " " + destination + " India");
+    const url = "https://www.google.com/maps/search/?api=1&query=" + query;
+    window.open(url, "_blank");
+  }
+
+  // -------------------------
+  // RENDER FUNCTIONS
+  // -------------------------
+  function renderReport(cityData, from, destKey, profile, routeInfo) {
+    const destName = cityData.displayName || destKey;
+    currentDestinationDisplayName = destName;
+    currentFromName = from;
+
+    summaryCard.classList.remove("hidden");
+    sectionsWrapper.classList.remove("hidden");
+
+    routeLineText.textContent = `${from} → ${destName}`;
+    routeSubText.textContent = routeInfo.text;
+
+    const badgeClass = getSafetyBadgeClass(cityData.safetyLabel, profile);
+    safetyBadgeContainer.innerHTML = `
+      <div class="${badgeClass}">
+        <span class="badge-dot"></span>
+        <span>${cityData.safetyLabel}</span>
+      </div>
+    `;
+    safetySummary.textContent = `Safety Score: ${cityData.safetyScore} / 100`;
+
+    const temp = cityData.weather.temp;
+    const feelsLike = cityData.weather.feelsLike;
+    const condition = cityData.weather.condition;
+    tempText.textContent = `${temp.toFixed(1)}°C (feels like ${feelsLike.toFixed(1)}°C) – ${condition}`;
+    clothingAdvice.textContent = getClothingAdvice(temp, condition);
+
+    const mapQuery = encodeURIComponent(from + " to " + destName + ", India");
+    mapFrame.src = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+    mapInfo.textContent = routeInfo.text;
+
+    clearElement(safetyDetails);
+    const ul = document.createElement("ul");
+    cityData.safetyDescription.forEach((point) => {
+      const li = document.createElement("li");
+      li.textContent = point;
+      ul.appendChild(li);
+    });
+    safetyDetails.appendChild(ul);
+
+    clearElement(touristList);
+    cityData.touristSpots.forEach((spot) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      const img = document.createElement("div");
+      img.className = "item-image";
+      img.style.backgroundImage = `url('${spot.imageUrl}')`;
+      card.appendChild(img);
+      card.innerHTML += `
+        <div class="item-title">${spot.name}</div>
+        <div class="item-sub">${spot.category}</div>
+        <div class="rating">★ ${spot.rating}</div>
+      `;
+      const tagsDiv = document.createElement("div");
+      tagsDiv.className = "tags";
+      (spot.tags || []).forEach((t) => tagsDiv.appendChild(createTag(t)));
+      card.appendChild(tagsDiv);
+      card.addEventListener("click", () => openGoogleForItem(spot.name, destName));
+      touristList.appendChild(card);
+    });
+
+    currentDiningData = cityData.dining;
+    renderDiningList(destName);
+
+    clearElement(stayList);
+    cityData.stays.forEach((stay) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      const img = document.createElement("div");
+      img.className = "item-image";
+      img.style.backgroundImage = `url('${stay.imageUrl}')`;
+      card.appendChild(img);
+      card.innerHTML += `
+        <div class="item-title">${stay.name}</div>
+        <div class="item-sub">${stay.priceRange}</div>
+        <div class="rating">★ ${stay.rating}</div>
+      `;
+      const tagsDiv = document.createElement("div");
+      tagsDiv.className = "tags";
+      (stay.safetyTags || []).forEach((t) => tagsDiv.appendChild(createTag(t)));
+      card.appendChild(tagsDiv);
+      card.addEventListener("click", () => openGoogleForItem(stay.name, destName));
+      stayList.appendChild(card);
+    });
+
+    clearElement(instaList);
+    cityData.instaSpots.forEach((spot) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      const img = document.createElement("div");
+      img.className = "item-image";
+      img.style.backgroundImage = `url('${spot.imageUrl}')`;
+      card.appendChild(img);
+      card.innerHTML += `
+        <div class="item-title">${spot.name}</div>
+        <div class="item-sub">Best time: ${spot.bestTime}</div>
+      `;
+      const tagsDiv = document.createElement("div");
+      tagsDiv.className = "tags";
+      (spot.tags || []).forEach((t) => tagsDiv.appendChild(createTag(t)));
+      card.appendChild(tagsDiv);
+      card.addEventListener("click", () => openGoogleForItem(spot.name, destName));
+      instaList.appendChild(card);
+    });
+
+    clearElement(emergencyList);
+    const e = cityData.emergency;
+    const emergencyItems = [
+      { label: "Police", value: e.police },
+      { label: "Ambulance", value: e.ambulance },
+      { label: "Fire", value: e.fire },
+      { label: "Women Helpline", value: e.women },
+      { label: "Cyber Crime", value: e.cyber }
+    ];
+    emergencyItems.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "emergency-item";
+      div.innerHTML = `
+        <span>${item.label}</span>
+        <span><strong>${item.value}</strong></span>
+      `;
+      emergencyList.appendChild(div);
+    });
+
+    simList.innerHTML =
+      "<strong>Suggested SIM networks in this area:</strong><br/>" +
+      cityData.simProviders.map((s) => `• ${s}`).join("<br/>");
+
+    setupEmergencyOverlayContent();
+  }
+
+  function renderDiningList(destNameForClick) {
+    clearElement(diningList);
+    if (!currentDiningData || currentDiningData.length === 0) {
+      diningList.innerHTML = '<p class="no-data">No dining data.</p>';
+      return;
+    }
+
+    const filtered = currentDiningData.filter((d) => {
+      if (currentDiningFilter === "all") return true;
+      if (currentDiningFilter === "solo") {
+        return d.tags && d.tags.some((t) => t.toLowerCase().includes("solo"));
+      }
+      if (currentDiningFilter === "family") {
+        return d.tags && d.tags.some((t) => t.toLowerCase().includes("family"));
+      }
+      if (currentDiningFilter === "budget") {
+        return d.budget === "low" || (d.tags && d.tags.some((t) => t.toLowerCase().includes("budget")));
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      diningList.innerHTML = '<p class="no-data">No matches for this filter.</p>';
+      return;
+    }
+
+    filtered.forEach((place) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      const img = document.createElement("div");
+      img.className = "item-image";
+      img.style.backgroundImage = `url('${place.imageUrl}')`;
+      card.appendChild(img);
+      card.innerHTML += `
+        <div class="item-title">${place.name}</div>
+        <div class="item-sub">${place.type}</div>
+        <div class="rating">★ ${place.rating} • ${
+          place.budget === "low" ? "Budget" : place.budget === "high" ? "Premium" : "Mid-range"
+        }</div>
+      `;
+      const tagsDiv = document.createElement("div");
+      tagsDiv.className = "tags";
+      (place.tags || []).forEach((t) => tagsDiv.appendChild(createTag(t)));
+      card.appendChild(tagsDiv);
+      card.addEventListener("click", () =>
+        openGoogleForItem(place.name, destNameForClick || currentDestinationDisplayName)
+      );
+      diningList.appendChild(card);
+    });
+  }
+
+  // -------------------------
+  // EMERGENCY OVERLAY CONTENT + SMS SETUP
+  // -------------------------
+  function buildEmergencyMessage(locationText) {
+    return (
+      "I am in danger, please help me. " +
+      (locationText
+        ? "I am at this location: " + locationText
+        : "My location link could not be fetched, please call me and track my live location.")
+    );
+  }
+
+  function setupEmergencyOverlayContent(locationTextOpt) {
+    const dest = currentDestinationDisplayName || "my destination";
+    const baseLocation =
+      locationTextOpt ||
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest + " India")}`;
+    lastEmergencyMessage = buildEmergencyMessage(baseLocation);
+
+    emergencyLocationText.textContent =
+      `We will help you quickly contact police (100), a friend, and a family member for your trip towards ${dest}.`;
+    emergencyMessagePreview.textContent = lastEmergencyMessage;
+
+    emergencyCallFriendLink.href = `tel:${USER_FRIEND_NUMBER}`;
+    emergencyCallFamilyLink.href = `tel:${USER_FAMILY_NUMBER}`;
+    emergencyCallPoliceLink.href = `tel:${USER_POLICE_NUMBER}`;
+
+    const encodedBody = encodeURIComponent(lastEmergencyMessage);
+    emergencySmsPoliceLink.href = `sms:${USER_POLICE_NUMBER}?body=${encodedBody}`;
+    emergencySmsFriendLink.href = `sms:${USER_FRIEND_NUMBER}?body=${encodedBody}`;
+    emergencySmsFamilyLink.href = `sms:${USER_FAMILY_NUMBER}?body=${encodedBody}`;
+  }
+
+  function requestLocationAndUpdateEmergency() {
+    if (!navigator.geolocation) {
+      setupEmergencyOverlayContent(null);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+        setupEmergencyOverlayContent(mapsUrl);
+      },
+      () => {
+        setupEmergencyOverlayContent(null);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 8000,
+        maximumAge: 30000
+      }
+    );
+  }
+
+  // -------------------------
+  // EVENT HANDLERS
+  // -------------------------
+  searchBtn.addEventListener("click", () => {
+    const from = fromInput.value.trim() || "Guntur";
+    const toRaw = toInput.value.trim() || "Goa";
+    const profile = profileSelect.value;
+    const toKey = toRaw.toLowerCase();
+
+    let cityData;
+    let keyUsed;
+
+    if (mockCityData[toKey]) {
+      cityData = JSON.parse(JSON.stringify(mockCityData[toKey]));
+      keyUsed = toKey;
+    } else {
+      cityData = buildGenericCityData(toRaw);
+      keyUsed = toRaw.toLowerCase();
+    }
+
+    const routeInfo = routeInfoByDestination[toKey] || {
+      text: `Route distance varies. Please check details on the map for the best route from ${from} to ${cityData.displayName}.`
+    };
+
+    renderReport(cityData, from, keyUsed, profile, routeInfo);
+
+    setTimeout(() => {
+      summaryCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      chips.forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentDiningFilter = chip.getAttribute("data-filter");
+      renderDiningList(currentDestinationDisplayName);
+    });
+  });
+
+  emergencyBtn.addEventListener("click", () => {
+    if (!currentDestinationDisplayName) {
+      alert("Please generate a trip report first so we know your destination.");
+      return;
+    }
+
+    const proceed = confirm(
+      "This will open your phone dialer for your police emergency contact and show quick buttons to SMS police/friend/family. Continue?"
+    );
+    if (!proceed) return;
+
+    // Immediate call to your police emergency number
+    window.location.href = `tel:${USER_POLICE_NUMBER}`;
+
+    // Prepare overlay + SMS with location
+    requestLocationAndUpdateEmergency();
+    emergencyOverlay.classList.remove("hidden");
+  });
+
+  closeEmergencyOverlayBtn.addEventListener("click", () => {
+    emergencyOverlay.classList.add("hidden");
+  });
+
+  emergencyOverlay.addEventListener("click", (e) => {
+    if (e.target === emergencyOverlay) {
+      emergencyOverlay.classList.add("hidden");
+    }
+  });
+</script>
+</body>
+</html>
